@@ -52,7 +52,9 @@ d3.csv("data/daily.csv", d => ({
     return { year: y, hi: d3.mean(ds, d => d.tmax), lo: d3.mean(ds, d => d.tmin) };
   });
 
-  const qualifies = d => d[state.measure] != null && d[state.measure] >= state.thresh;
+  const qualifies = d =>
+  d[state.measure] != null &&
+  Math.round(d[state.measure]) >= state.thresh;
   const counts = () => years.map(y => ({ year: y, n: byYear.get(y).filter(qualifies).length }));
 
   const line = lineChart(annual);
@@ -260,7 +262,7 @@ function ridgeline(summerDays) {
         gg.select(".dl").attr("x", m.l - 10).attr("y", -4).attr("text-anchor", "end").text(d.dc + "s");
       })
       .on("mousemove", (ev, d) => {
-        const above = d.v.filter(v => v >= state.thresh).length / d.v.length;
+        const above =  d.v.filter(v => Math.round(v) >= state.thresh).length / d.v.length;
         showTip(ev, `<b>${d.dc}s summers</b><br>Typical (median) ${key === "tmax" ? "high" : "low"}: <b>${fmt(d.med)}°F</b>` +
           (key === state.measure ? `<br>Days at or above ${state.thresh}°F: <b>${d3.format(".0%")(above)}</b>` : ""));
       })
@@ -289,7 +291,7 @@ function ridgeline(summerDays) {
   listeners.push(draw);
 }
 
-/* ---------- Chapter 4: Connected scatterplot of summers ---------- */
+/* Chapter 4: Connected scatterplot of summers  */
 function scatter(summers) {
   const W = 920, H = 520, m = { t: 20, r: 30, b: 48, l: 60 };
   const svg = d3.select("#scatterChart").append("svg").attr("viewBox", `0 0 ${W} ${H}`)
