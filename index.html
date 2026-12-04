@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Living With Heat</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Living With Heat: How Phoenix Summers Have Changed (1950–2025)</h1>
+    <p class="team">CSE 478 Final Project · Arjun Bharadwaj Miryala, Sathvik Ganesh Chowdary Mandadapu, Siva Sai Krishna Monditoka, Venkata Harshavardhan Maddineni</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <h2>Introduction</h2>
+    <p>Everyone knows Phoenix is hot, but we wanted to find out whether it is actually getting hotter and in what way. We used daily temperature records from the Phoenix Sky Harbor Airport weather station, which go back to 1950. In this project we look at daytime highs, overnight lows, extreme heat days, and how the summer heat season has changed over 76 years.</p>
+    <div class="facts">
+      <div><span class="big">13</span> days per year at 110°F or above in the 1980s</div>
+      <div><span class="big">29</span> days per year at 110°F or above in 2016–2025</div>
+      <div><span class="big">56</span> days at 110°F or above in 2024 (record)</div>
+    </div>
+  </section>
+
+  <section class="chapter" id="ch1">
+    <h2>1. Nights are warming faster than days</h2>
+    <p>This chart shows how much warmer or cooler each year was compared to the 1951–1980 average (the shaded area). The orange line is the average daily high and the blue line is the average overnight low. Over the last ten years, highs were about 3.5°F above the 1951–1980 average, but lows were about 7.8°F above it. So the nights warmed about twice as much as the days.</p>
+    <p class="howto">Hover over the chart to see the values for a year. Click the buttons to show or hide a line.</p>
+    <div class="card">
+      <div class="controls" id="lineControls"></div>
+      <div class="chart" id="lineChart"></div>
+    </div>
+  </section>
+
+  <section class="chapter" id="ch2">
+    <h2>2. More extreme heat days</h2>
+    <p>Each bar shows how many days in that year reached the threshold. The black lines show the average for each decade. You can change the threshold with the slider, or switch to overnight lows to count nights that stayed hot. These controls also update Charts 3, 5, and 6 below.</p>
+    <p class="howto">Click a bar to select that year in the calendar and the fingerprint chart.</p>
+    <div class="card">
+      <div class="controls">
+        <label>Count days where the
+          <select id="measure">
+            <option value="tmax">daytime high was at or above</option>
+            <option value="tmin">overnight low was at or above</option>
+          </select>
+        </label>
+        <label><input type="range" id="thresh" min="100" max="118" step="1" value="110" aria-label="Threshold"> <output id="threshOut">110°F</output></label>
+      </div>
+      <div class="chart" id="barChart"></div>
+    </div>
+  </section>
+
+  <section class="chapter" id="ch3">
+    <h2>3. The whole summer has shifted</h2>
+    <p>This ridgeline plot shows the distribution of summer temperatures (June to September) for each decade. Each ridge shows how often each temperature happened. The dot on each ridge is the median. Going from the 1950s to the 2020s, the ridges move to the right, which means a normal summer is now warmer, not just the record days. The median summer night went from 75°F in the 1950s to 84°F in the 2020s.</p>
+    <p class="howto">Use the buttons to switch between overnight lows and daytime highs. Hover a ridge to see its median.</p>
+    <div class="card">
+      <div class="controls" id="ridgeControls"></div>
+      <div class="chart" id="ridgeChart"></div>
+    </div>
+  </section>
+
+  <section class="chapter" id="ch4">
+    <h2>4. Comparing summer days and nights</h2>
+    <p>In this connected scatterplot, each dot is one summer. The x-axis is the average summer high and the y-axis is the average summer low. The line connects the summers in order, and the color goes from yellow (1950) to dark red (2025). The dashed line shows what it would look like if days and nights had warmed by the same amount. Most recent summers are above the dashed line because the nights warmed more.</p>
+    <p class="howto">Hover a dot to see that summer. Click a dot to open that year in the calendar.</p>
+    <div class="card">
+      <div class="chart" id="scatterChart"></div>
+    </div>
+  </section>
+
+  <section class="chapter" id="ch5">
+    <h2>5. Calendar view of one year</h2>
+    <p>Each square is one day, colored by the high temperature. Days that met the threshold from Chart 2 have a black outline. You can pick any year, or compare it with 1980 to see how much longer the hot season is now.</p>
+    <div class="card">
+      <div class="controls"><label>Year <select id="yearSel"></select></label> <button class="toggle" id="cmp1980">Compare with 1980</button></div>
+      <div class="chart" id="calChart"></div>
+      <div class="chart" id="calCompare"></div>
+    </div>
+  </section>
+
+  <section class="chapter" id="ch6">
+    <h2>6. Heat Season Fingerprint (our innovative view)</h2>
+    <p>This is a custom radial chart we designed to show all 76 years at once. Each ring is one year, with 1950 in the center and 2025 on the outside. The angle is the day of the year, starting with January at the top and going clockwise. Each colored mark is a day that met the threshold, and darker colors mean hotter days. The small black ticks show the first and last hot day of each year. As you move outward, the marks get denser and spread further into May and September, which shows the heat season getting longer.</p>
+    <p class="howto">Press Play to watch the rings fill in year by year. Hover a ring to see that year's summary, or click it to select the year.</p>
+    <div class="card">
+      <div class="controls"><button class="toggle play" id="play">▶ Play 1950 → 2025</button></div>
+      <div class="chart" id="radialChart"></div>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h2>Conclusion</h2>
+    <ul>
+      <li>Phoenix now gets more than twice as many 110°F days as it did in the 1980s, and 2024 set the record with 56.</li>
+      <li>Overnight lows have increased about twice as much as daytime highs, so the city does not cool down at night like it used to.</li>
+      <li>Hot days now start earlier and end later, so the heat season is longer.</li>
+    </ul>
+    <h3>Limitations</h3>
+    <p>We only used one weather station, which is at the airport in the middle of the city. Cities trap heat (the urban heat island effect), so the airport might warm faster than areas outside the city. Our charts show what changed but not why it changed. With more time, we would add more weather stations around Phoenix to compare the city with less developed areas.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Data source:</b> NOAA National Centers for Environmental Information, Global Historical Climatology Network–Daily (GHCN-Daily), station USW00023183, Phoenix Airport, AZ. <a href="https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/USW00023183.csv">Link to data</a></p>
+    <p><b>Data cleaning:</b> We removed values that failed NOAA's quality checks, converted temperatures from tenths of °C to °F, and only used years with at least 350 days of data. Summer means June to September.</p>
+    <p>Built with D3.js v7.</p>
+  </div>
+</footer>
+
+<div id="tip" class="tip" role="tooltip"></div>
+<script src="lib/d3.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
