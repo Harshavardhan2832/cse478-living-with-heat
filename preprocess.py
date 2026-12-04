@@ -20,7 +20,8 @@ d.rename(columns={"DATE":"date","TMAX":"tmax","TMIN":"tmin"}).to_csv("data/daily
 # annual
 g=df.groupby("year")
 ann=pd.DataFrame({"n":g.TMAX.count(),"tmax":g.TMAX.mean().round(2),"tmin":g.TMIN.mean().round(2),
- "d110":g.TMAX.apply(lambda s:(s>=110).sum()),"n90":g.TMIN.apply(lambda s:(s>=90).sum())})
+ "d110":g.TMAX.apply(lambda s:(s.round()>=110).sum()),
+ "n90":g.TMIN.apply(lambda s:(s.round()>=90).sum())})
 ann["complete"]=(ann.n>=350)
 ann.to_csv("data/annual.csv")
 c=ann[ann.complete]
@@ -29,7 +30,7 @@ for a,b in [(1940,1969),(1980,1989),(2016,2025)]:
     s=c.loc[a:b]; print(a,b,"tmax",s.tmax.mean().round(2),"tmin",s.tmin.mean().round(2),"d110",s.d110.mean().round(1),"n90",s.n90.mean().round(1))
 print(c.sort_values("d110").tail(5)[["d110","n90"]])
 # first/last 110 day
-fl=df[df.TMAX>=110].groupby("year").DATE.agg(["min","max"])
+fl=df[df.TMAX.round()>=110].groupby("year").DATE.agg(["min","max"])
 fl["first"]=fl["min"].dt.dayofyear; fl["last"]=fl["max"].dt.dayofyear
 x=fl.join(c,how="inner")
 for a,b in [(1980,1989),(2016,2025)]:
